@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: todo-app-backend-service
+  namespace: todo
+  labels:
+    app.kubernetes.io/name: todo-app
+    app.kubernetes.io/component: backend
+    app.kubernetes.io/part-of: todo-intelligence-platform
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: todo-app
+    app.kubernetes.io/component: backend
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      protocol: TCP
