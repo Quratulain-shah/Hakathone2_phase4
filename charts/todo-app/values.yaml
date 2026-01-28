@@ -1,0 +1,51 @@
+namespace: todo
+
+backend:
+  image: todo-backend
+  tag: latest
+  imagePullPolicy: IfNotPresent
+  replicas: 1
+  service:
+    name: todo-app-backend-service
+    type: ClusterIP
+    port: 8000
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+frontend:
+  image: todo-frontend
+  tag: latest
+  imagePullPolicy: IfNotPresent
+  replicas: 1
+  service:
+    name: todo-app-frontend-service
+    type: LoadBalancer
+    port: 3000
+  # Must match how you built the frontend image (NEXT_PUBLIC_* is build-time)
+  apiUrl: "http://todo-app-backend-service:8000"
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+config:
+  environment: development
+  debug: "false"
+  logLevel: INFO
+  groqModel: llama-3.1-8b-instant
+
+secrets:
+  # set these with --set or a values-*.yaml, or create the Secret out-of-band
+  databaseUrl: ""
+  jwtSecretKey: ""
+  groqApiKey: ""
+  googleVisionApiKey: ""
+  sentryDsn: ""

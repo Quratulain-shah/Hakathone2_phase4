@@ -1,0 +1,272 @@
+/* ChatKit Custom Theme - TaskFlow Branding */
+
+/* CSS Variables for ChatKit Theme */
+:root {
+  /* Brand Colors */
+  --taskflow-orange: #F0AD53;
+  --taskflow-orange-hover: #e09842;
+  --taskflow-orange-dark: #d89530;
+  --taskflow-teal: #204959;
+  --taskflow-teal-light: #2d6575;
+  --taskflow-teal-lighter: #3a7a8f;
+  --taskflow-bg: #FAFAFA;
+
+  /* ChatKit Color Overrides */
+  --primary-color: var(--taskflow-teal);
+  --secondary-color: var(--taskflow-orange);
+  --background-color: transparent;
+  --message-bg-incoming: #ffffff;
+  --message-bg-outgoing: var(--taskflow-teal);
+  --message-text-incoming: var(--taskflow-teal);
+  --message-text-outgoing: #ffffff;
+}
+
+/* Main Container */
+.cs-main-container {
+  background-color: transparent !important;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* Chat Container */
+.cs-chat-container {
+  background-color: transparent !important;
+}
+
+/* Message List */
+.cs-message-list {
+  background-color: transparent !important;
+  padding: 1rem;
+}
+
+/* Incoming Messages (AI) */
+.cs-message--incoming .cs-message__content {
+  background-color: #ffffff !important;
+  color: var(--taskflow-teal) !important;
+  border: 2px solid rgba(240, 173, 83, 0.2);
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(32, 73, 89, 0.1);
+  transition: all 0.3s ease;
+}
+
+.cs-message--incoming .cs-message__content:hover {
+  box-shadow: 0 4px 12px rgba(240, 173, 83, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Outgoing Messages (User) */
+.cs-message--outgoing .cs-message__content {
+  background-color: var(--taskflow-teal) !important;
+  color: #ffffff !important;
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(32, 73, 89, 0.2);
+  transition: all 0.3s ease;
+}
+
+.cs-message--outgoing .cs-message__content:hover {
+  background-color: var(--taskflow-teal-light) !important;
+  transform: translateY(-1px);
+}
+
+/* Message Input */
+.cs-message-input {
+  border-top: 2px solid rgba(240, 173, 83, 0.3) !important;
+  background-color: #ffffff !important;
+  padding: 1rem;
+}
+
+.cs-message-input__content-editor {
+  background-color: #ffffff !important;
+  border: 2px solid rgba(32, 73, 89, 0.2);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  color: var(--taskflow-teal);
+  transition: all 0.3s ease;
+}
+
+.cs-message-input__content-editor:focus {
+  border-color: var(--taskflow-orange);
+  box-shadow: 0 0 0 3px rgba(240, 173, 83, 0.1);
+  outline: none;
+}
+
+.cs-message-input__content-editor::placeholder {
+  color: rgba(32, 73, 89, 0.5);
+}
+
+/* Send Button */
+.cs-button--send {
+  background-color: var(--taskflow-orange) !important;
+  color: #ffffff !important;
+  border-radius: 0.75rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.cs-button--send:hover:not(:disabled) {
+  background-color: var(--taskflow-orange-hover) !important;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(240, 173, 83, 0.3);
+}
+
+.cs-button--send:disabled {
+  background-color: rgba(240, 173, 83, 0.4) !important;
+  cursor: not-allowed;
+}
+
+/* Attachment Button */
+.cs-button--attachment {
+  color: var(--taskflow-teal) !important;
+  transition: all 0.3s ease;
+}
+
+.cs-button--attachment:hover {
+  color: var(--taskflow-orange) !important;
+  transform: scale(1.1);
+}
+
+.cs-button--attachment:active {
+  transform: scale(0.95);
+}
+
+/* Conversation Header */
+.cs-conversation-header {
+  background-color: #ffffff !important;
+  border-bottom: 2px solid rgba(240, 173, 83, 0.2);
+  padding: 1rem;
+}
+
+.cs-conversation-header__user-name {
+  color: var(--taskflow-teal) !important;
+  font-weight: 600;
+}
+
+.cs-conversation-header__info {
+  color: var(--taskflow-orange) !important;
+  font-size: 0.875rem;
+}
+
+/* Avatar */
+.cs-avatar {
+  border: 2px solid var(--taskflow-orange);
+  box-shadow: 0 2px 8px rgba(240, 173, 83, 0.2);
+}
+
+/* Typing Indicator */
+.cs-typing-indicator {
+  background-color: #ffffff !important;
+  border: 2px solid rgba(240, 173, 83, 0.2);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.cs-typing-indicator__dot {
+  background-color: var(--taskflow-orange) !important;
+}
+
+/* Message Separator */
+.cs-message-separator {
+  color: rgba(32, 73, 89, 0.6) !important;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin: 1rem 0;
+}
+
+.cs-message-separator__line {
+  border-color: rgba(240, 173, 83, 0.2) !important;
+}
+
+/* Scrollbar for message list */
+.cs-message-list__scroll-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cs-message-list__scroll-wrapper::-webkit-scrollbar-track {
+  background: var(--taskflow-bg);
+}
+
+.cs-message-list__scroll-wrapper::-webkit-scrollbar-thumb {
+  background: var(--taskflow-orange);
+  border-radius: 4px;
+}
+
+.cs-message-list__scroll-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--taskflow-orange-hover);
+}
+
+/* Animations */
+.cs-message {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Back Button */
+.cs-conversation-header__back {
+  color: var(--taskflow-teal) !important;
+  transition: all 0.3s ease;
+}
+
+.cs-conversation-header__back:hover {
+  color: var(--taskflow-orange) !important;
+  transform: scale(1.1);
+}
+
+/* Message Footer */
+.cs-message__footer {
+  padding-top: 0.5rem;
+}
+
+/* Message Header */
+.cs-message__header {
+  margin-bottom: 0.25rem;
+}
+
+.cs-message__sent-time {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+/* Custom Styles for Action Buttons */
+.message-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(240, 173, 83, 0.1);
+}
+
+.message-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.message-action-button:hover {
+  background-color: rgba(240, 173, 83, 0.1);
+}
+
+.message-action-button:active {
+  transform: scale(0.95);
+}
+
+.message-action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

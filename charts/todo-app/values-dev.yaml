@@ -1,0 +1,28 @@
+
+
+namespace: todo
+
+config:
+  environment: development
+  debug: "false"
+
+
+backend:
+  image:
+    repository: todo-app-backend  # Simple name (no tag)
+    tag: latest
+    pullPolicy: Never
+  replicaCount: 1
+
+frontend:
+  apiUrl: "http://todo-app-backend-service:8000"
+  image:
+    repository: todo-app-frontend  
+    tag: latest
+    pullPolicy: Never
+  replicaCount: 1
+# 🔥 🔥
+
+secrets:
+  databaseUrl: "<REPLACE_ME>"
+  jwtSecretKey: "<REPLACE_ME>"

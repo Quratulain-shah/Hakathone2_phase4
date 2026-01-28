@@ -1,0 +1,9 @@
+namespace: production
+
+config:
+  environment: production
+  debug: "false"
+
+# In production you likely want a public API URL / ingress.
+frontend:
+  apiUrl: "https://api.example.com"
