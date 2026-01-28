@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: todo-backend
+  name: todo-backend
+  namespace: todo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-backend
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: todo-backend
+    spec:
+      containers:
+      - image: todo-app-backend:latest
+        name: todo-app-backend
+        ports:
+        - containerPort: 8000
+        resources: {}
+status: {}
